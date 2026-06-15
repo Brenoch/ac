@@ -15,6 +15,24 @@
         android:theme="@style/Theme.AcDevMobile"
         android:usesCleartextTraffic="true">
         <activity
+            android:name=".PersonalActivity"
+            android:exported="false" />
+        <activity
+            android:name=".HistoricoActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ResultadoActivity"
+            android:exported="false" />
+        <activity
+            android:name=".PreferenciasActivity"
+            android:exported="false" />
+        <activity
+            android:name=".HabitosActivity"
+            android:exported="false" />
+        <activity
+            android:name=".DadosActivity"
+            android:exported="false" />
+        <activity
             android:name=".MainActivity"
             android:exported="true">
             <intent-filter>

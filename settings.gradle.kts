@@ -23,5 +23,4 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "Ac-DevMobile"
-include(":app")
- 
+include(":app", ":backend")

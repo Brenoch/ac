@@ -11,7 +11,11 @@
 /.idea/studiobot.xml
 .DS_Store
 /build
+/app/build
+/backend/build
 /captures
 .externalNativeBuild
 .cxx
 local.properties
+backend-run.log
+backend-run.err.log

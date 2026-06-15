@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="2. Objetivo e hábitos"
+            android:textSize="24sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:text="Qual é seu objetivo principal?" />
+
+        <Spinner
+            android:id="@+id/spinnerObjetivo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="Nível atual de atividade" />
+
+        <RadioGroup
+            android:id="@+id/rgNivel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <RadioButton
+                android:id="@+id/rbSedentario"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Sedentário" />
+
+            <RadioButton
+                android:id="@+id/rbIntermediario"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Intermediário" />
+
+            <RadioButton
+                android:id="@+id/rbAvancado"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Avançado" />
+        </RadioGroup>
+
+        <Switch
+            android:id="@+id/switchCasa"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:text="Prefiro treinar em casa" />
+
+        <Button
+            android:id="@+id/btnHabitosProximo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="Próximo" />
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="3. Preferências"
+            android:textSize="24sp"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/etTempo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:hint="Tempo disponível por treino (minutos)"
+            android:inputType="number" />
+
+        <EditText
+            android:id="@+id/etFrequencia"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Frequência semanal"
+            android:inputType="number" />
+
+        <EditText
+            android:id="@+id/etRestricoes"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Restrições ou limitações"
+            android:inputType="text" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:text="O que você quer incluir no plano?" />
+
+        <CheckBox
+            android:id="@+id/cbForca"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Treino de força" />
+
+        <CheckBox
+            android:id="@+id/cbCardio"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Cardio" />
+
+        <CheckBox
+            android:id="@+id/cbMobilidade"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Mobilidade" />
+
+        <Button
+            android:id="@+id/btnGerarResultado"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="Gerar resultado" />
+    </LinearLayout>
+</ScrollView>

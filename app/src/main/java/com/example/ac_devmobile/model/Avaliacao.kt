@@ -1,0 +1,33 @@
+package com.example.ac_devmobile.model
+
+data class Avaliacao(
+    val id: Long? = null,
+    val nome: String,
+    val idade: Int,
+    val objetivo: String,
+    val nivelAtividade: String,
+    val tempoDisponivel: Int,
+    val treinaEmCasa: Boolean,
+    val peso: Double? = null,
+    val altura: Double? = null,
+    val frequenciaSemanal: Int? = null,
+    val restricoes: String? = null,
+    val interesses: String,
+    val resultado: String? = null,
+    val recomendacao: String? = null,
+    val treino: String? = null,
+    val treinoAutomatico: String? = null,
+    val nomeTreino: String? = null,
+    val diaSemana: String? = null,
+    val divisaoSemanal: String? = null,
+    val grupoMuscular: String? = null,
+    val exercicios: String? = null,
+    val series: String? = null,
+    val repeticoes: String? = null,
+    val descanso: String? = null,
+    val observacoes: String? = null,
+    val treinoPersonalizado: Boolean? = null,
+    val statusTreino: String? = null,
+    val dataCriacao: String? = null,
+    val dataAtualizacao: String? = null
+)
