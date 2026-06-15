@@ -1,47 +1,112 @@
 # Perfil Fitness AP2
 
-Aplicativo Android desenvolvido para a AP2 de Desenvolvimento Mobile. O app funciona como um questionário interativo de perfil fitness: coleta os dados do aluno, processa as respostas em uma API REST, gera um treino personalizado e salva tudo em banco MySQL.
+Aplicativo Android desenvolvido para a AP2 da disciplina de Desenvolvimento Mobile.
+
+O projeto consiste em um sistema de avaliação de perfil fitness. O usuário informa dados pessoais, objetivo, hábitos e preferências de treino. Essas informações são enviadas para uma API REST, que processa os dados, gera uma recomendação personalizada e salva o resultado em um banco de dados relacional MySQL.
+
+Além do fluxo do aluno, o aplicativo possui uma Área do Personal, onde é possível consultar alunos cadastrados, visualizar o histórico do treino gerado automaticamente, montar um treino personalizado, salvar alterações e apagar registros.
 
 ## Tecnologias utilizadas
 
 - Android nativo com Kotlin
 - Activities e Fragment
-- Retrofit para consumo da API REST
-- Histórico de alunos dentro da Área do Personal
-- Backend Java com Spring Boot
+- Retrofit
+- Material Components
+- RecyclerView
+- Spring Boot
+- Spring Web
 - Spring Data JPA
 - MySQL
 - Swagger/OpenAPI com Springdoc
 - Gradle
 
-## Funcionalidades do aplicativo
+## Estrutura do projeto
 
-- Tela inicial com Fragment funcional de dicas
-- Coleta de nome, idade, peso e altura
-- Coleta de objetivo, nível de atividade e local de treino
-- Coleta de preferências, tempo disponível, frequência semanal e restrições
-- Envio dos dados para API REST
-- Resultado personalizado organizado em cards
-- Histórico disponível somente na Área do Personal
-- Área do Personal com busca de alunos, status do treino e montagem dinâmica por dia da semana
-- Personalização do treino com seleção de grupo muscular, exercício, séries, repetições, descanso e observações
-- Ações para salvar alterações no treino e apagar aluno
-- Intent explícita entre telas
-- Intent implícita para compartilhar o resultado
+```text
+.
+├── app/       Projeto Android
+├── backend/   API REST com Spring Boot
+├── docs/      Prints do aplicativo
+└── ap2_mobile.sql
+```
 
-## Telas
+## Funcionalidades
+
+- Coleta de dados pessoais do usuário.
+- Questionário com objetivo, nível de atividade e local de treino.
+- Seleção de preferências, tempo disponível, frequência semanal e restrições.
+- Envio das respostas para a API REST.
+- Geração de resultado e treino personalizado.
+- Persistência das avaliações em MySQL.
+- Consulta de alunos cadastrados na Área do Personal.
+- Montagem dinâmica de treino por dia, grupo muscular e exercício.
+- Alteração e remoção de dados pela API.
+- Uso de Intent explícita entre telas.
+- Uso de Intent implícita para compartilhar o resultado.
+- Uso de Fragment funcional na tela inicial.
+
+## Telas do aplicativo
+
+O aplicativo possui as seguintes telas:
 
 1. Tela inicial (`MainActivity`)
 2. Dados pessoais (`DadosActivity`)
-3. Hábitos e objetivo (`HabitosActivity`)
+3. Objetivo e hábitos (`HabitosActivity`)
 4. Preferências (`PreferenciasActivity`)
 5. Resultado personalizado (`ResultadoActivity`)
-6. Histórico interno para o personal (`HistoricoActivity`)
+6. Histórico (`HistoricoActivity`)
 7. Área do Personal (`PersonalActivity`)
 
-Na área do aluno não existe botão de histórico. Depois de receber o resultado, o aluno pode voltar para a tela inicial ou compartilhar o treino.
+O Fragment utilizado é o `DicasFragment`, exibido na tela inicial com uma dica rápida ao usuário.
 
-## Backend/API
+## Prints/screenshots do aplicativo
+
+<table>
+  <tr>
+    <td align="center">
+      <strong>Tela inicial</strong><br>
+      <img src="docs/screenshots/01-tela-inicial.png" width="220">
+    </td>
+    <td align="center">
+      <strong>Dados pessoais</strong><br>
+      <img src="docs/screenshots/02-dados-pessoais.png" width="220">
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <strong>Objetivo e hábitos</strong><br>
+      <img src="docs/screenshots/03-objetivo-habitos.png" width="220">
+    </td>
+    <td align="center">
+      <strong>Preferências</strong><br>
+      <img src="docs/screenshots/04-preferencias.png" width="220">
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <strong>Resultado personalizado</strong><br>
+      <img src="docs/screenshots/05-resultado.png" width="220">
+    </td>
+    <td align="center">
+      <strong>Área do Personal</strong><br>
+      <img src="docs/screenshots/06-area-personal.png" width="220">
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <strong>Montagem dinâmica</strong><br>
+      <img src="docs/screenshots/07-montagem-dinamica.png" width="220">
+    </td>
+    <td align="center">
+      <strong>Ações do Personal</strong><br>
+      <img src="docs/screenshots/08-acoes-personal.png" width="220">
+    </td>
+  </tr>
+</table>
+
+## API REST
+
+A API REST está no módulo `backend` e foi implementada com Spring Boot.
 
 Base local:
 
@@ -49,7 +114,7 @@ Base local:
 http://localhost:8080
 ```
 
-Swagger:
+Swagger/OpenAPI:
 
 ```text
 http://localhost:8080/swagger-ui.html
@@ -66,7 +131,16 @@ PUT    /api/avaliacoes/{id}/treino
 DELETE /api/avaliacoes/{id}
 ```
 
-Exemplo de JSON para `POST /api/avaliacoes`:
+Descrição dos endpoints:
+
+- `GET /api/avaliacoes`: lista todas as avaliações cadastradas.
+- `GET /api/avaliacoes/{id}`: busca uma avaliação pelo ID.
+- `POST /api/avaliacoes`: cadastra uma nova avaliação e gera o treino automático.
+- `PUT /api/avaliacoes/{id}`: atualiza os dados de uma avaliação.
+- `PUT /api/avaliacoes/{id}/treino`: atualiza apenas o treino personalizado do aluno.
+- `DELETE /api/avaliacoes/{id}`: remove uma avaliação.
+
+Exemplo de JSON para cadastro:
 
 ```json
 {
@@ -84,18 +158,18 @@ Exemplo de JSON para `POST /api/avaliacoes`:
 }
 ```
 
-A resposta da API inclui `resultado`, `recomendacao`, `treino`, `treinoAutomatico`, status e datas de criação/alteração.
-
-O endpoint `PUT /api/avaliacoes/{id}/treino` permite que o personal personalize apenas o treino do aluno, sem alterar nome, idade, objetivo ou demais dados pessoais.
+A resposta da API retorna os dados salvos, o resultado do perfil, a recomendação, o treino automático, o status do treino e as datas de criação e atualização.
 
 ## Banco de dados
 
-O backend usa MySQL com:
+O backend utiliza MySQL como banco de dados relacional.
+
+Configuração local:
 
 ```text
+banco: ap2_mobile
 usuário: root
 senha: admin
-banco: ap2_mobile
 ```
 
 URL configurada:
@@ -104,56 +178,50 @@ URL configurada:
 jdbc:mysql://localhost:3306/ap2_mobile?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=America/Sao_Paulo
 ```
 
-Com o MySQL ligado, o Spring cria/atualiza as tabelas automaticamente por JPA/Hibernate.
+O Spring Data JPA cria e atualiza as tabelas automaticamente ao iniciar o backend.
 
-Também existe um script SQL pronto na raiz do projeto:
+Também há um script SQL na raiz do projeto:
 
 ```text
 ap2_mobile.sql
 ```
 
-Para importar manualmente:
-
-```powershell
-mysql -uroot -padmin < ap2_mobile.sql
-```
-
 ## Como executar
 
-1. Inicie o MySQL no PC.
-2. Confirme que o usuário `root` usa a senha `admin`.
-3. Rode o backend:
+1. Inicie o MySQL.
+2. Confirme que existe o usuário `root` com senha `admin`.
+3. Execute a API:
 
 ```powershell
 .\gradlew.bat :backend:run
 ```
 
-4. Abra o Swagger:
+4. Acesse o Swagger:
 
 ```text
 http://localhost:8080/swagger-ui.html
 ```
 
-5. Rode o app Android no emulador ou celular pelo Android Studio ou gere o APK:
+5. Abra o projeto no Android Studio ou IntelliJ e execute o módulo `app`.
 
-```powershell
-.\gradlew.bat :app:assembleDebug
-```
-
-No emulador Android, o app acessa a API usando:
+No emulador Android, o aplicativo acessa a API por:
 
 ```text
 http://10.0.2.2:8080
 ```
 
-## Prints/screenshots
+Para gerar o APK debug:
 
-Adicionar aqui os prints reais do aplicativo para a entrega no GitHub:
+```powershell
+.\gradlew.bat :app:assembleDebug
+```
 
-- Tela inicial
-- Tela de dados
-- Tela de hábitos
-- Tela de preferências
-- Tela de resultado
-- Área do Personal
-- Montagem dinâmica do treino
+## Publicação
+
+Este repositório contém:
+
+- projeto Android completo no módulo `app`;
+- código do backend/API no módulo `backend`;
+- documentação do projeto neste `README.md`;
+- prints do aplicativo na pasta `docs/screenshots`;
+- script SQL `ap2_mobile.sql`.
